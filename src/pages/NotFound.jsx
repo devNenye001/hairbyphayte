@@ -5,7 +5,7 @@ import './NotFound.css';
 
 const ease = [0.22, 1, 0.36, 1];
 
-export default function NotFound({ onAddToCart }) {
+export default function NotFound({ onAddToCart, wishlistIds, onToggleWishlist }) {
   return (
     <main className="not-found">
       <section className="not-found__hero container">
@@ -44,7 +44,11 @@ export default function NotFound({ onAddToCart }) {
         </motion.div>
       </section>
 
-      <BestSellers onAddToCart={onAddToCart} />
+      <BestSellers
+        onAddToCart={onAddToCart}
+        wishlistIds={wishlistIds}
+        onToggleWishlist={onToggleWishlist}
+      />
     </main>
   );
 }

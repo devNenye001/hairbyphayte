@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { FiEye, FiEyeOff } from 'react-icons/fi';
 import './Profile.css';
 
 const ease = [0.22, 1, 0.36, 1];
 
 export default function Profile() {
-  const [editingInfo, setEditingInfo] = useState(true);
-  const [editingPass, setEditingPass] = useState(true);
+  const [editingInfo, setEditingInfo] = useState(false);
+  const [editingPass, setEditingPass] = useState(false);
 
   const [info, setInfo] = useState({
     name: '',
@@ -20,6 +20,10 @@ export default function Profile() {
   const [passwords, setPasswords] = useState({
     next: '',
     confirm: '',
+  });
+  const [showPass, setShowPass] = useState({
+    next: false,
+    confirm: false,
   });
   const [passStatus, setPassStatus] = useState('');
 
@@ -69,7 +73,7 @@ export default function Profile() {
               className="profile-col__edit"
               onClick={() => setEditingInfo((v) => !v)}
             >
-              {editingInfo ? 'Cancel' : 'Edit'}
+              Edit
             </button>
           </div>
 
@@ -160,7 +164,7 @@ export default function Profile() {
               className="profile-col__edit"
               onClick={() => setEditingPass((v) => !v)}
             >
-              {editingPass ? 'Cancel' : 'Edit'}
+              Edit
             </button>
           </div>
 
@@ -168,28 +172,48 @@ export default function Profile() {
             <label htmlFor="profile-new-pass" className="form-field__label display">
               New Password
             </label>
-            <input
-              id="profile-new-pass"
-              type="password"
-              className="form-field__input"
-              disabled={!editingPass}
-              value={passwords.next}
-              onChange={(e) => setPasswords({ ...passwords, next: e.target.value })}
-            />
+            <div className="form-field__password">
+              <input
+                id="profile-new-pass"
+                type={showPass.next ? 'text' : 'password'}
+                className="form-field__input form-field__input--pass"
+                disabled={!editingPass}
+                value={passwords.next}
+                onChange={(e) => setPasswords({ ...passwords, next: e.target.value })}
+              />
+              <button
+                type="button"
+                className="form-field__eye"
+                onClick={() => setShowPass((p) => ({ ...p, next: !p.next }))}
+                aria-label={showPass.next ? 'Hide new password' : 'Show new password'}
+              >
+                {showPass.next ? <FiEyeOff size={17} /> : <FiEye size={17} />}
+              </button>
+            </div>
           </div>
 
           <div className="form-field">
             <label htmlFor="profile-confirm-pass" className="form-field__label display">
               Confirm Password
             </label>
-            <input
-              id="profile-confirm-pass"
-              type="password"
-              className="form-field__input"
-              disabled={!editingPass}
-              value={passwords.confirm}
-              onChange={(e) => setPasswords({ ...passwords, confirm: e.target.value })}
-            />
+            <div className="form-field__password">
+              <input
+                id="profile-confirm-pass"
+                type={showPass.confirm ? 'text' : 'password'}
+                className="form-field__input form-field__input--pass"
+                disabled={!editingPass}
+                value={passwords.confirm}
+                onChange={(e) => setPasswords({ ...passwords, confirm: e.target.value })}
+              />
+              <button
+                type="button"
+                className="form-field__eye"
+                onClick={() => setShowPass((p) => ({ ...p, confirm: !p.confirm }))}
+                aria-label={showPass.confirm ? 'Hide confirm password' : 'Show confirm password'}
+              >
+                {showPass.confirm ? <FiEyeOff size={17} /> : <FiEye size={17} />}
+              </button>
+            </div>
           </div>
 
           {passStatus && (
@@ -208,10 +232,6 @@ export default function Profile() {
               Save
             </motion.button>
           </div>
-
-          <p className="profile-signup-link">
-            New to HairByPhayte? <Link to="/signup">Create an account</Link>
-          </p>
         </motion.form>
       </div>
     </main>

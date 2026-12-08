@@ -16,7 +16,7 @@ const fadeDown = (delay = 0) => ({
   transition: { delay, duration: 0.5, ease: [0.22, 1, 0.36, 1] },
 });
 
-export default function Navbar({ cartCount = 0 }) {
+export default function Navbar({ cartCount = 0, onOpenCart }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
@@ -80,7 +80,12 @@ export default function Navbar({ cartCount = 0 }) {
             ))}
             <motion.div variants={{ hidden: { opacity: 0, y: -10 }, show: { opacity: 1, y: 0 } }}>
               <motion.span className="navbar__icon-wrap" whileHover={iconHover} whileTap={iconTap}>
-                <Link to="/cart" className="icon-btn navbar__cart" aria-label={`Cart, ${cartCount} items`}>
+                <button
+                  type="button"
+                  onClick={onOpenCart}
+                  className="icon-btn navbar__cart"
+                  aria-label={`Cart, ${cartCount} items`}
+                >
                   <FiShoppingBag size={20} />
                   {cartCount > 0 && (
                     <motion.span
@@ -91,14 +96,14 @@ export default function Navbar({ cartCount = 0 }) {
                       {cartCount}
                     </motion.span>
                   )}
-                </Link>
+                </button>
               </motion.span>
             </motion.div>
           </motion.nav>
         </div>
       </header>
 
-      <Sidebar open={menuOpen} onClose={closeMenu} />
+      <Sidebar open={menuOpen} onClose={closeMenu} onOpenCart={onOpenCart} />
     </>
   );
 }

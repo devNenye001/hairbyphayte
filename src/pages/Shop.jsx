@@ -23,13 +23,8 @@ const shopCatalog = [
   { ...products[1], uid: 'shop-12' }, // Cooperate Girly
 ];
 
-export default function Shop({ onAddToCart }) {
-  const [liked, setLiked] = useState({});
+export default function Shop({ onAddToCart, wishlistIds = [], onToggleWishlist }) {
   const [addedUid, setAddedUid] = useState(null);
-
-  const toggleLike = (uid) => {
-    setLiked((prev) => ({ ...prev, [uid]: !prev[uid] }));
-  };
 
   const handleAdd = (item) => {
     setAddedUid(item.uid);
@@ -50,7 +45,7 @@ export default function Shop({ onAddToCart }) {
 
       <section className="shop-grid" aria-label="All wigs">
         {shopCatalog.map((product, index) => {
-          const isLiked = !!liked[product.uid];
+          const isLiked = wishlistIds.includes(product.id);
           const isAdded = addedUid === product.uid;
 
           return (
@@ -74,7 +69,7 @@ export default function Shop({ onAddToCart }) {
                 <motion.button
                   type="button"
                   className={`shop-card__wish ${isLiked ? 'shop-card__wish--active' : ''}`}
-                  onClick={() => toggleLike(product.uid)}
+                  onClick={() => onToggleWishlist?.(product.id)}
                   aria-label={
                     isLiked
                       ? `Remove ${product.name} from wishlist`

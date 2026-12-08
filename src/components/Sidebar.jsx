@@ -25,7 +25,7 @@ const itemVariants = {
   center: { opacity: 1, x: 0, transition: { duration: 0.35, ease } },
 };
 
-export default function Sidebar({ open, onClose }) {
+export default function Sidebar({ open, onClose, onOpenCart }) {
   const isMobile = useMediaQuery('(max-width: 640px)');
   const [view, setView] = useState('main');
   const [direction, setDirection] = useState(1);
@@ -121,9 +121,17 @@ export default function Sidebar({ open, onClose }) {
                       <Link to="/search" className="icon-btn" aria-label="Search">
                         <FiSearch size={17} />
                       </Link>
-                      <Link to="/cart" className="icon-btn" aria-label="Cart">
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        aria-label="Cart"
+                        onClick={() => {
+                          onClose();
+                          onOpenCart?.();
+                        }}
+                      >
                         <FiShoppingBag size={17} />
-                      </Link>
+                      </button>
                     </div>
                   </div>
 
@@ -133,6 +141,18 @@ export default function Sidebar({ open, onClose }) {
                       <motion.li key={item.label} variants={itemVariants}>
                         {item.submenu ? (
                           <button className="sidebar__link" onClick={() => openSub(item.label)}>
+                            <span>{item.label}</span>
+                            <FiChevronRight className="sidebar__chev" />
+                          </button>
+                        ) : item.to === '/cart' ? (
+                          <button
+                            type="button"
+                            className="sidebar__link"
+                            onClick={() => {
+                              onClose();
+                              onOpenCart?.();
+                            }}
+                          >
                             <span>{item.label}</span>
                             <FiChevronRight className="sidebar__chev" />
                           </button>

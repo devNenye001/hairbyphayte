@@ -66,7 +66,7 @@ const socialVideos = [
   { id: 'vid4', src: '/video4.mp4', label: 'Hair diary video 4' },
 ];
 
-export default function Home({ onAddToCart }) {
+export default function Home({ onAddToCart, wishlistIds, onToggleWishlist }) {
   const [pausedVideos, setPausedVideos] = useState({});
   const [reviewIdx, setReviewIdx] = useState(0);
   const [reviewPaused, setReviewPaused] = useState(false);
@@ -146,6 +146,8 @@ export default function Home({ onAddToCart }) {
         title="Best sellers"
         items={homeBestSellers}
         onAddToCart={onAddToCart}
+        wishlistIds={wishlistIds}
+        onToggleWishlist={onToggleWishlist}
       />
 
       {/* 3. SHOP BY CATEGORY */}
@@ -296,6 +298,8 @@ export default function Home({ onAddToCart }) {
         title="New Arrivals"
         items={homeNewArrivals}
         onAddToCart={onAddToCart}
+        wishlistIds={wishlistIds}
+        onToggleWishlist={onToggleWishlist}
       />
 
       {/* 7. ABOUT US */}

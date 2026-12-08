@@ -12,9 +12,11 @@ export default function BestSellers({
   title = 'Best sellers',
   items = products,
   onAddToCart,
+  wishlistIds,
+  onToggleWishlist,
 }) {
   const trackRef = useRef(null);
-  const [liked, setLiked] = useState({});
+  const [localLiked, setLocalLiked] = useState({});
   const [addedId, setAddedId] = useState(null);
   const headingId = `${title.toLowerCase().replace(/\s+/g, '-')}-heading`;
 
@@ -26,8 +28,12 @@ export default function BestSellers({
     el.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
-  const toggleLike = (id) => {
-    setLiked((prev) => ({ ...prev, [id]: !prev[id] }));
+  const toggleLike = (prodId) => {
+    if (onToggleWishlist) {
+      onToggleWishlist(prodId);
+    } else {
+      setLocalLiked((prev) => ({ ...prev, [prodId]: !prev[prodId] }));
+    }
   };
 
   const handleAdd = (product) => {
@@ -82,7 +88,9 @@ export default function BestSellers({
 
       <div className="bestsellers__track" ref={trackRef}>
         {items.map((product, index) => {
-          const isLiked = !!liked[product.id];
+          const isLiked = wishlistIds
+            ? wishlistIds.includes(product.id)
+            : !!localLiked[product.id];
           const isAdded = addedId === product.id;
 
           return (
