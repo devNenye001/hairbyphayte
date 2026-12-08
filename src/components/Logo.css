@@ -1,0 +1,19 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo__img {
+  display: block;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo--md .logo__img {
+  height: 46px;
+}
+
+.logo--sm .logo__img {
+  height: 34px;
+}
