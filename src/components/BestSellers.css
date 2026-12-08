@@ -1,6 +1,7 @@
 .bestsellers {
   padding-top: 28px;
   padding-bottom: 64px;
+  scroll-margin-top: 88px;
 }
 
 .bestsellers__head {

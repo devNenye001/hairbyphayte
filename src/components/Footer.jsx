@@ -7,8 +7,8 @@ import './Footer.css';
 const ease = [0.22, 1, 0.36, 1];
 
 const shopLinks = [
-  { label: 'New Arrivals', to: '/new-arrivals' },
-  { label: 'Best Sellers', to: '/best-sellers' },
+  { label: 'New Arrivals', to: '/#new-arrivals' },
+  { label: 'Best Sellers', to: '/#best-sellers' },
   { label: 'Curly Wigs', to: '/shop/curly-wigs' },
   { label: 'Closure & Frontal Wigs', to: '/shop/closure-frontal-wigs' },
   { label: 'Bob Wigs', to: '/shop/bob-wigs' },
@@ -16,7 +16,7 @@ const shopLinks = [
 
 const discoverLinks = [
   { label: 'Contact Us', to: '/contact' },
-  { label: 'Wig Care Guides', to: '/wig-care' },
+  { label: 'Wig Care Guides', to: '/faqs#wig-care' },
   { label: 'FAQs', to: '/faqs' },
 ];
 

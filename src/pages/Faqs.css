@@ -1,0 +1,174 @@
+/* ---------- 1. FAQ Accordion ---------- */
+.faqs-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(40px, 5.5vw, 68px);
+  padding-bottom: clamp(48px, 6vw, 76px);
+}
+
+.faqs-hero__title {
+  text-align: center;
+  font-size: clamp(26px, 3.4vw, 36px);
+  color: var(--black);
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.faqs-list {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.faq-item {
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.faq-item--open {
+  border-color: #9e9e9e;
+  background: var(--white);
+}
+
+.faq-item__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  text-align: left;
+  color: var(--black);
+}
+
+.faq-item__question {
+  font-size: clamp(16px, 1.8vw, 18px);
+  line-height: 1.35;
+}
+
+.faq-item__qmark {
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+}
+
+.faq-item__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--black);
+}
+
+.faq-item__body {
+  overflow: hidden;
+}
+
+.faq-item__answer {
+  padding: 0 18px 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- 2. Wig Care Guide ---------- */
+.care-guide {
+  position: relative;
+  background-image: url('/hair-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: clamp(56px, 7vw, 92px) 0;
+  color: var(--white);
+  scroll-margin-top: 84px;
+}
+
+.care-guide__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 10, 14, 0.54);
+}
+
+.care-guide__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  text-align: center;
+}
+
+.care-guide__title {
+  font-size: clamp(24px, 3.2vw, 34px);
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.care-guide__sections {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.care-block__title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--white);
+}
+
+.care-block__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.care-block__item {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ---------- 3. A Little Reminder Letter ---------- */
+.reminder {
+  display: flex;
+  justify-content: center;
+  padding-top: clamp(56px, 7vw, 88px);
+  padding-bottom: clamp(48px, 6vw, 76px);
+}
+
+.reminder__paper {
+  width: min(600px, 100%);
+  background-image: url('/letter.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  padding: clamp(52px, 8vw, 84px) clamp(28px, 6vw, 56px) clamp(48px, 7vw, 76px)
+    clamp(68px, 13vw, 118px);
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.06));
+}
+
+.reminder__content {
+  text-align: center;
+}
+
+.reminder__title {
+  font-size: clamp(24px, 3vw, 32px);
+  color: var(--black);
+  margin-bottom: 18px;
+}
+
+.reminder__copy {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.reminder__closing {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 20px;
+}
+
+.reminder__signature {
+  font-family: var(--font-signature);
+  font-size: clamp(20px, 2.4vw, 25px);
+  color: #9e1b2d;
+}

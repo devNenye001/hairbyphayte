@@ -8,6 +8,7 @@ import './BestSellers.css';
 const ease = [0.22, 1, 0.36, 1];
 
 export default function BestSellers({
+  id,
   title = 'Best sellers',
   items = products,
   onAddToCart,
@@ -36,7 +37,7 @@ export default function BestSellers({
   };
 
   return (
-    <section className="bestsellers container" aria-labelledby={headingId}>
+    <section id={id} className="bestsellers container" aria-labelledby={headingId}>
       <div className="bestsellers__head">
         <motion.h2
           id={headingId}

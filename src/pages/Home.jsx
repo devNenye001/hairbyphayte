@@ -141,7 +141,12 @@ export default function Home({ onAddToCart }) {
       </section>
 
       {/* 2. BEST SELLERS */}
-      <BestSellers title="Best sellers" items={homeBestSellers} onAddToCart={onAddToCart} />
+      <BestSellers
+        id="best-sellers"
+        title="Best sellers"
+        items={homeBestSellers}
+        onAddToCart={onAddToCart}
+      />
 
       {/* 3. SHOP BY CATEGORY */}
       <section className="categories" aria-labelledby="categories-heading">
@@ -286,7 +291,12 @@ export default function Home({ onAddToCart }) {
       </section>
 
       {/* 6. NEW ARRIVALS */}
-      <BestSellers title="New Arrivals" items={homeNewArrivals} onAddToCart={onAddToCart} />
+      <BestSellers
+        id="new-arrivals"
+        title="New Arrivals"
+        items={homeNewArrivals}
+        onAddToCart={onAddToCart}
+      />
 
       {/* 7. ABOUT US */}
       <section className="about container" aria-labelledby="about-heading">

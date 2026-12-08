@@ -34,11 +34,11 @@ export default function Sidebar({ open, onClose }) {
 
   const activeItem = menuItems.find((i) => i.label === view);
 
-  // Close when the route changes
+  // Close when the route or hash changes
   useEffect(() => {
     onClose();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   // Scroll lock, Escape key, focus, reset view
   useEffect(() => {

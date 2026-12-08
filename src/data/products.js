@@ -10,8 +10,8 @@ export const featuredWig = products[2];
 export const formatNaira = (value) => `₦${value.toLocaleString('en-NG')}`;
 
 export const menuItems = [
-  { label: 'New Arrivals', to: '/new-arrivals' },
-  { label: 'Best Sellers', to: '/best-sellers' },
+  { label: 'New Arrivals', to: '/#new-arrivals' },
+  { label: 'Best Sellers', to: '/#best-sellers' },
   { label: 'Wishlist', to: '/wishlist' },
   {
     label: 'Shop',
