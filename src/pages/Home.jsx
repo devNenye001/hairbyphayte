@@ -432,7 +432,7 @@ export default function Home({ onAddToCart }) {
           whileTap={{ scale: 0.96 }}
         >
           <a
-            href="https://www.tiktok.com"
+            href="https://www.tiktok.com/@hairbyphaytee"
             target="_blank"
             rel="noreferrer"
             className="btn btn--primary"

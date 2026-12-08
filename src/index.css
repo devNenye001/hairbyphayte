@@ -34,6 +34,7 @@
 
   --font-sans: 'Stack Sans Headline', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'The Seasons', 'Playfair Display', Georgia, serif;
+  --font-signature: 'Momo Signature', cursive;
 
   --container: 1240px;
   --gutter: clamp(16px, 4vw, 32px);
