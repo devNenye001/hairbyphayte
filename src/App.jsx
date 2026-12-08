@@ -5,6 +5,7 @@ import AnnouncementBar from './components/AnnouncementBar';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
+import SalesPopup from './components/SalesPopup';
 import Home from './pages/Home';
 import About from './pages/About';
 import Shop from './pages/Shop';
@@ -176,6 +177,7 @@ function AppShell() {
         onUpdateQty={handleUpdateQty}
         onRemove={handleRemoveItem}
       />
+      {!isAuthPage && <SalesPopup />}
     </>
   );
 }

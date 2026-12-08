@@ -1,0 +1,146 @@
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(13, 13, 13, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.popup-close {
+  position: absolute;
+  z-index: 5;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--white);
+  color: #1c3d29;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.popup-bang {
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+.popup-copy {
+  max-width: 240px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0 auto;
+}
+
+/* ---------- Normal First-Timer Popup ---------- */
+.popup-normal {
+  position: relative;
+  width: min(370px, 92vw);
+  min-height: 470px;
+  background-image: url('/paper.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 52px 38px 48px;
+  filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.35));
+}
+
+.popup-close--normal {
+  top: 24px;
+  right: 26px;
+}
+
+.popup-normal__ribbon {
+  width: 96px;
+  height: auto;
+  margin-bottom: 18px;
+}
+
+.popup-normal__title {
+  font-size: clamp(34px, 6vw, 44px);
+  line-height: 1.05;
+  color: var(--purple);
+  margin-bottom: 16px;
+}
+
+.popup-normal__cta {
+  margin-top: 26px;
+  min-width: 190px;
+  height: 44px;
+  padding: 0 32px;
+}
+
+/* ---------- Christmas / Holiday Sale Popup ---------- */
+.popup-holiday {
+  position: relative;
+  width: min(410px, 94vw);
+  background-image: url('/holiday-sales-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 58px 34px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+}
+
+.popup-close--holiday {
+  top: 14px;
+  right: 14px;
+}
+
+.popup-holiday__paper {
+  position: relative;
+  width: 100%;
+  min-height: 410px;
+  background-image: url('/paper.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 78px 28px 42px;
+  cursor: pointer;
+}
+
+.popup-holiday__wreath {
+  position: absolute;
+  top: -36px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: 120px;
+  height: auto;
+  pointer-events: none;
+}
+
+.popup-holiday__title {
+  font-size: clamp(32px, 5.5vw, 42px);
+  line-height: 1.05;
+  color: #b81d24;
+  margin-bottom: 14px;
+}
+
+.popup-holiday__dates {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.popup-holiday__note {
+  margin-top: auto;
+  padding-top: 28px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #b81d24;
+}
