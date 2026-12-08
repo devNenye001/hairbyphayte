@@ -100,7 +100,7 @@ export default function Home({ onAddToCart, wishlistIds, onToggleWishlist }) {
         <div className="hero__video-stage" aria-hidden="true">
           <video
             className="hero__video"
-            src="/hero.mp4"
+            src="/followhero.mp4"
             autoPlay
             loop
             muted

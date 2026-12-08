@@ -32,6 +32,11 @@ export default function CartDrawer({ open, onClose, items, onUpdateQty, onRemove
     navigate('/shop');
   };
 
+  const handleCheckout = () => {
+    onClose();
+    navigate('/checkout');
+  };
+
   return (
     <AnimatePresence>
       {open && (
@@ -201,12 +206,20 @@ export default function CartDrawer({ open, onClose, items, onUpdateQty, onRemove
                   <motion.button
                     type="button"
                     className="btn btn--primary cart-drawer__cta"
-                    onClick={handleContinue}
+                    onClick={handleCheckout}
                     whileHover={{ scale: 1.03, y: -1 }}
                     whileTap={{ scale: 0.96 }}
                   >
-                    Continue Shopping
+                    Proceed to Checkout
                   </motion.button>
+
+                  <button
+                    type="button"
+                    className="cart-drawer__continue"
+                    onClick={handleContinue}
+                  >
+                    Continue Shopping
+                  </button>
                 </div>
               </div>
             )}

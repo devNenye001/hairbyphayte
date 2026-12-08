@@ -15,6 +15,8 @@ import Contact from './pages/Contact';
 import SignUp from './pages/SignUp';
 import Orders, { sampleOrders } from './pages/Orders';
 import Wishlist from './pages/Wishlist';
+import Search from './pages/Search';
+import Checkout from './pages/Checkout';
 import ShippingPolicy from './pages/ShippingPolicy';
 import Terms from './pages/Terms';
 import PrivacyPolicy from './pages/PrivacyPolicy';
@@ -30,7 +32,7 @@ function AppShell() {
     'dollface-hair',
     'glossy-girl',
   ]);
-  const [orders] = useState(sampleOrders);
+  const [orders, setOrders] = useState(sampleOrders);
   const isAuthPage = pathname === '/signup';
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
@@ -67,6 +69,26 @@ function AppShell() {
 
   const handleRemoveItem = useCallback((id) => {
     setCartItems((prev) => prev.filter((item) => item.id !== id));
+  }, []);
+
+  const handlePlaceOrder = useCallback(({ orderNumber, items }) => {
+    const today = new Date().toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+    const created = items.map((item, idx) => ({
+      id: `${orderNumber}-${item.id}-${idx}`,
+      orderNumber,
+      status: 'Processing',
+      name: item.name,
+      price: item.price,
+      image: item.image,
+      date: `Placed on ${today}`,
+      qty: item.qty,
+    }));
+    setOrders((prev) => [...created, ...prev]);
+    setCartItems([]);
   }, []);
 
   useEffect(() => {
@@ -155,6 +177,20 @@ function AppShell() {
         />
         <Route path="/contact" element={<Contact />} />
         <Route path="/signup" element={<SignUp />} />
+        <Route
+          path="/search"
+          element={
+            <Search
+              onAddToCart={handleAddToCart}
+              wishlistIds={wishlistIds}
+              onToggleWishlist={handleToggleWishlist}
+            />
+          }
+        />
+        <Route
+          path="/checkout"
+          element={<Checkout items={cartItems} onPlaceOrder={handlePlaceOrder} />}
+        />
         <Route path="/shipping" element={<ShippingPolicy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

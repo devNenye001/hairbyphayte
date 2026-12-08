@@ -70,6 +70,17 @@
   padding: 0 32px;
 }
 
+.cart-drawer__continue {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cart-drawer__continue:hover {
+  color: var(--purple);
+}
+
 /* ---------- Filled State ---------- */
 .cart-filled {
   flex: 1;
